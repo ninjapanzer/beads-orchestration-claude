@@ -16,7 +16,8 @@ A Claude Code integration for automated issue tracking and AI-driven development
 ├── agents/
 │   └── beads-orchestrator.md    # Opus orchestrator agent definition
 ├── commands/
-│   └── beads-orchestrate.md     # /beads-orchestrate slash command
+│   ├── beads-orchestrate.md     # /beads-orchestrate slash command
+│   └── new-project.md           # /new-project slash command
 └── scripts/
     ├── project-setup-full.sh    # Full project setup with remote
     ├── project-setup-minimal.sh # Minimal local-only setup
@@ -65,6 +66,27 @@ Example:
 ```
 
 Both scripts accept a `PROJECTS_ROOT` environment variable to control where projects are created (defaults to current directory).
+
+### New Project Setup
+
+Bootstrap a new project with git, beads issue tracking, and Claude Code integration:
+
+```
+/new-project [arguments]
+```
+
+**Two modes:**
+
+- **Full Setup** — 3 arguments: `<project-name> <readme-path> <git-remote-url>`
+- **Minimal Setup** — 1 argument: `<project-name>`
+
+Examples:
+```
+/new-project my-app                                           # Minimal: local only
+/new-project my-app ./brief.md git@github.com:user/my-app.git # Full: with remote
+```
+
+If arguments are empty or ambiguous, Claude will ask which mode you want.
 
 ### Beads Orchestration
 
